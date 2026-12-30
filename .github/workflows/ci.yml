@@ -34,9 +34,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { mage-os: "1.0.6", php: "8.2" }
-          - { mage-os: "2.3.0", php: "8.4" }
-          - { mage-os: "4.2.0", php: "8.5" }
+          - { mage-os: "1.0.6", php: "8.3" }
+          - { mage-os: "2.3.0", php: "8.3" }
+          - { mage-os: "4.2.0", php: "8.3" }
     steps:
       - uses: actions/checkout@v7
         with:
