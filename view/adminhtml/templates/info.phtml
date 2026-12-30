@@ -1,0 +1,28 @@
+<?php
+/**
+ * Copyright (c) Turmite contributors. MIT license, see LICENSE.
+ */
+
+use Magento\Framework\Escaper;
+use Turmite\CryptoPayment\Block\Info;
+
+/**
+ * @var Info $block
+ * @var Escaper $escaper
+ */
+$url = $block->getOpenInvoiceUrl();
+?>
+<?= $escaper->escapeHtml($block->getMethod()->getTitle()) ?>
+<table class="data-table admin__table-secondary">
+    <?php foreach ($block->getSpecificInformation() as $label => $value): ?>
+        <tr>
+            <th><?= $escaper->escapeHtml($label) ?></th>
+            <td><?= $escaper->escapeHtml($value) ?></td>
+        </tr>
+    <?php endforeach; ?>
+</table>
+<?php if ($url !== null): ?>
+    <a href="<?= $escaper->escapeUrl($url) ?>" target="_blank" rel="noopener">
+        <?= $escaper->escapeHtml(__('Open the invoice page')) ?>
+    </a>
+<?php endif; ?>

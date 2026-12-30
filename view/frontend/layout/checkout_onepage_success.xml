@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) Turmite contributors. MIT license, see LICENSE.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="order.success.additional.info">
+            <block class="Turmite\CryptoPayment\Block\PendingPayment" name="turmite.pending.payment" template="Turmite_CryptoPayment::pending-payment.phtml" cacheable="false"/>
+        </referenceContainer>
+    </body>
+</page>

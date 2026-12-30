@@ -1,0 +1,20 @@
+<?php
+/**
+ * Copyright (c) Turmite contributors. MIT license, see LICENSE.
+ */
+
+use Magento\Framework\Escaper;
+use Turmite\CryptoPayment\Block\PendingPayment;
+
+/**
+ * @var PendingPayment $block
+ * @var Escaper $escaper
+ */
+$url = $block->getOpenInvoiceUrl();
+?>
+<?php if ($url !== null): ?>
+    <p>
+        <?= $escaper->escapeHtml(__('The payment is not confirmed yet. We send you an email when it is.')) ?>
+        <a href="<?= $escaper->escapeUrl($url) ?>"><?= $escaper->escapeHtml(__('Open the payment page')) ?></a>
+    </p>
+<?php endif; ?>

@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) Turmite contributors. MIT license, see LICENSE.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <payment>
+            <turmite>
+                <model>TurmitePaymentFacade</model>
+                <active>0</active>
+                <title translate="true">Crypto</title>
+                <description translate="true">Pay with cryptocurrency. The next page shows the amount and the address.</description>
+                <api_key backend_model="Magento\Config\Model\Config\Backend\Encrypted"/>
+                <ipn_secret backend_model="Magento\Config\Model\Config\Backend\Encrypted"/>
+                <paid_status>processing</paid_status>
+                <order_status>pending_payment</order_status>
+                <payment_action>initialize</payment_action>
+                <allowspecific>0</allowspecific>
+                <sort_order>50</sort_order>
+                <group>turmite_payments</group>
+                <is_gateway>1</is_gateway>
+                <can_initialize>1</can_initialize>
+                <can_use_checkout>1</can_use_checkout>
+                <can_use_internal>0</can_use_internal>
+                <can_refund>0</can_refund>
+            </turmite>
+        </payment>
+    </default>
+</config>

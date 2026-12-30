@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  standard:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: module
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
+      - run: composer validate --no-check-publish module/composer.json
+      - run: composer create-project --no-interaction --no-progress magento/magento-coding-standard standard
+      - run: standard/vendor/bin/phpcs --standard=Magento2 --extensions=php,phtml,graphqls --ignore=*/dev/* module
+
+  shop:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { mage-os: "1.0.6", php: "8.2" }
+          - { mage-os: "2.3.0", php: "8.4" }
+          - { mage-os: "4.2.0", php: "8.5" }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: module
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: bcmath, ftp, gd, intl, pdo_mysql, soap, sockets, xsl, zip
+          ini-values: memory_limit=4G
+          coverage: none
+      - run: composer create-project --no-install --no-interaction --repository-url=https://repo.mage-os.org/ mage-os/project-community-edition shop ${{ matrix.mage-os }}
+      - run: |
+          composer config --no-plugins allow-plugins true
+          composer config repositories.turmite '{"type":"path","url":"../module","options":{"symlink":false}}'
+          composer require --no-interaction --no-progress turmite/magento2-payment:1.0.0
+        working-directory: shop
+      - run: vendor/bin/phpunit -c dev/tests/unit/phpunit.xml.dist --no-extensions vendor/turmite/magento2-payment/Test/Unit
+        working-directory: shop
+      - run: bin/magento module:enable --all && bin/magento setup:di:compile
+        working-directory: shop
+
+  package:
+    needs: [standard, shop]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - run: dev/build.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package
+          path: dist/*.zip
+      - if: startsWith(github.ref, 'refs/tags/v')
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --title "$GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

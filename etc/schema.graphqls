@@ -1,0 +1,3 @@
+type PlaceOrderOutput {
+    turmite_invoice_url: String @resolver(class: "Turmite\\CryptoPayment\\Model\\Resolver\\InvoiceUrl") @doc(description: "The Turmite page where the customer pays the order. Null when the order has another payment method.")
+}

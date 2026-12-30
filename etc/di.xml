@@ -1,0 +1,91 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) Turmite contributors. MIT license, see LICENSE.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Turmite\CryptoPayment\Api\PlaceOrderInterface" type="Turmite\CryptoPayment\Model\PlaceOrder"/>
+    <preference for="Turmite\CryptoPayment\Api\Data\PlacedOrderInterface" type="Turmite\CryptoPayment\Model\PlacedOrder"/>
+
+    <virtualType name="TurmitePaymentFacade" type="Magento\Payment\Model\Method\Adapter">
+        <arguments>
+            <argument name="code" xsi:type="const">Turmite\CryptoPayment\Model\Config::METHOD</argument>
+            <argument name="formBlockType" xsi:type="string">Magento\Payment\Block\Form</argument>
+            <argument name="infoBlockType" xsi:type="string">Turmite\CryptoPayment\Block\Info</argument>
+            <argument name="valueHandlerPool" xsi:type="object">TurmiteValueHandlerPool</argument>
+            <argument name="commandPool" xsi:type="object">TurmiteCommandPool</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="TurmiteGatewayConfig" type="Magento\Payment\Gateway\Config\Config">
+        <arguments>
+            <argument name="methodCode" xsi:type="const">Turmite\CryptoPayment\Model\Config::METHOD</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="TurmiteConfigValueHandler" type="Magento\Payment\Gateway\Config\ConfigValueHandler">
+        <arguments>
+            <argument name="configInterface" xsi:type="object">TurmiteGatewayConfig</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="TurmiteValueHandlerPool" type="Magento\Payment\Gateway\Config\ValueHandlerPool">
+        <arguments>
+            <argument name="handlers" xsi:type="array">
+                <item name="default" xsi:type="string">TurmiteConfigValueHandler</item>
+                <item name="active" xsi:type="string">Turmite\CryptoPayment\Gateway\ActiveValueHandler</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="TurmiteCommandPool" type="Magento\Payment\Gateway\Command\CommandPool">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="initialize" xsi:type="string">Turmite\CryptoPayment\Gateway\CreateInvoiceCommand</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="TurmiteLogHandler" type="Magento\Framework\Logger\Handler\Base">
+        <arguments>
+            <argument name="fileName" xsi:type="string">/var/log/turmite.log</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="TurmiteLogger" type="Magento\Framework\Logger\Monolog">
+        <arguments>
+            <argument name="name" xsi:type="string">turmite</argument>
+            <argument name="handlers" xsi:type="array">
+                <item name="system" xsi:type="object">TurmiteLogHandler</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <type name="Turmite\CryptoPayment\Gateway\CreateInvoiceCommand">
+        <arguments>
+            <argument name="logger" xsi:type="object">TurmiteLogger</argument>
+        </arguments>
+    </type>
+    <type name="Turmite\CryptoPayment\Model\OrderUpdater">
+        <arguments>
+            <argument name="logger" xsi:type="object">TurmiteLogger</argument>
+        </arguments>
+    </type>
+    <type name="Turmite\CryptoPayment\Controller\Ipn\Index">
+        <arguments>
+            <argument name="logger" xsi:type="object">TurmiteLogger</argument>
+        </arguments>
+    </type>
+    <type name="Turmite\CryptoPayment\Model\Order\StockReservation">
+        <arguments>
+            <argument name="logger" xsi:type="object">TurmiteLogger</argument>
+        </arguments>
+    </type>
+
+    <type name="Magento\Config\Model\Config\TypePool">
+        <arguments>
+            <argument name="sensitive" xsi:type="array">
+                <item name="payment/turmite/api_key" xsi:type="string">1</item>
+                <item name="payment/turmite/ipn_secret" xsi:type="string">1</item>
+            </argument>
+            <argument name="environment" xsi:type="array">
+                <item name="payment/turmite/api_url" xsi:type="string">1</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

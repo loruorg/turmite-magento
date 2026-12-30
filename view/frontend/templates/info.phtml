@@ -1,0 +1,22 @@
+<?php
+/**
+ * Copyright (c) Turmite contributors. MIT license, see LICENSE.
+ */
+
+use Magento\Framework\Escaper;
+use Turmite\CryptoPayment\Block\Info;
+
+/**
+ * @var Info $block
+ * @var Escaper $escaper
+ */
+$url = $block->getOpenInvoiceUrl();
+?>
+<dl class="payment-method">
+    <dt class="title"><?= $escaper->escapeHtml($block->getMethod()->getTitle()) ?></dt>
+    <?php if ($url !== null): ?>
+        <dd class="content">
+            <a href="<?= $escaper->escapeUrl($url) ?>"><?= $escaper->escapeHtml(__('Pay this order')) ?></a>
+        </dd>
+    <?php endif; ?>
+</dl>
