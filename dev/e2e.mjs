@@ -194,7 +194,7 @@ const tests = {
     assert.ok(methods.some((m) => m.code === 'turmite' && m.title === 'Crypto'));
     await graphql(`mutation { setGuestEmailOnCart(input: { cart_id: "${id}", email: "${address.email}" }) { cart { id } } }`);
     await graphql(`mutation { setPaymentMethodOnCart(input: { cart_id: "${id}", payment_method: { code: "turmite" } }) { cart { id } } }`);
-    const { placeOrder } = await graphql(`mutation { placeOrder(input: { cart_id: "${id}" }) { turmite_invoice_url orderV2 { number } errors { message } } }`);
+    const { placeOrder } = await graphql(`mutation { placeOrder(input: { cart_id: "${id}" }) { turmite_invoice_url orderV2 { number } } }`);
     assert.match(placeOrder.turmite_invoice_url, /\/i\/[\w-]+$/, JSON.stringify(placeOrder));
   },
   async 'the standard REST placement also works'() {

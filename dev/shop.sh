@@ -22,8 +22,11 @@ case ${1:-} in
 up)
   version=${2:?Mage-OS version}
   mkdir -p "$work/shop" "$cache"
+  # Magento 2.4.7 refuses a newer MariaDB.
+  database=mariadb:11.4
+  [[ $version != 1.* ]] || database=mariadb:10.6
   docker rm -fv $name-db $name-search $name-web >/dev/null 2>&1 || true
-  docker run -d --label fleet=1 --name $name-db --network host -e MARIADB_ROOT_PASSWORD=shop -e MARIADB_DATABASE=shop mariadb:11.4 \
+  docker run -d --label fleet=1 --name $name-db --network host -e MARIADB_ROOT_PASSWORD=shop -e MARIADB_DATABASE=shop $database \
     --port=$((port + 1)) --bind-address=127.0.0.1 --log-bin-trust-function-creators=1 >/dev/null
   docker run -d --label fleet=1 --name $name-search --network host -e DISABLE_SECURITY_PLUGIN=true \
     -e DISABLE_INSTALL_DEMO_CONFIG=true -e OPENSEARCH_JAVA_OPTS='-Xms512m -Xmx512m' \
@@ -33,6 +36,8 @@ up)
   [ -f "$work/shop/composer.json" ] || php composer create-project --no-install --no-interaction --repository-url=https://repo.mage-os.org/ \
     mage-os/project-community-edition . "$version"
   php composer config --no-plugins allow-plugins true
+  # An older Mage-OS version needs libraries with known advisories. This shop runs only on this host.
+  php composer config audit.block-insecure false
   php composer config repositories.turmite "{\"type\":\"path\",\"url\":\"$module\",\"options\":{\"symlink\":false}}"
   [ -z "${SDK_DIR:-}" ] || php composer config repositories.sdk "{\"type\":\"path\",\"url\":\"$SDK_DIR\",\"options\":{\"symlink\":false,\"versions\":{\"turmite/sdk\":\"1.0.0\"}}}"
   php composer require --no-interaction --no-progress turmite/magento2-payment:1.0.0
@@ -56,7 +61,7 @@ up)
   token=$(curl -fsS "${url}rest/V1/integration/admin/token" -H 'content-type: application/json' -d '{"username":"admin","password":"turmite-shop-1"}' | tr -d '"')
   curl -fsS -o /dev/null "${url}rest/V1/products" -H "authorization: Bearer $token" -H 'content-type: application/json' -d '{"product":{"sku":"notebook","name":"Notebook",
     "price":24.95,"status":1,"visibility":4,"type_id":"simple","attribute_set_id":4,"weight":1,"extension_attributes":{"website_ids":[1],"stock_item":{"qty":1000,"is_in_stock":true}}}}'
-  magento indexer:reindex >/dev/null
+  magento indexer:reindex cataloginventory_stock inventory catalog_product_price
   echo "$url is up"
   ;;
 bin) shift; magento "$@" ;;

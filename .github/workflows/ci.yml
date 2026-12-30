@@ -50,6 +50,7 @@ jobs:
       - run: composer create-project --no-install --no-interaction --repository-url=https://repo.mage-os.org/ mage-os/project-community-edition shop ${{ matrix.mage-os }}
       - run: |
           composer config --no-plugins allow-plugins true
+          composer config audit.block-insecure false
           composer config repositories.turmite '{"type":"path","url":"../module","options":{"symlink":false}}'
           composer require --no-interaction --no-progress turmite/magento2-payment:1.0.0
         working-directory: shop
