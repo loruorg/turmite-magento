@@ -11,7 +11,7 @@ Magento 2 module `Turmite_CryptoPayment`: a hosted-redirect payment method for a
 
 ## Test
 
-- Coding standard (the Marketplace refuses severity 10): `phpcs --standard=Magento2 --extensions=php,phtml,graphqls --ignore=dev .`
+- Coding standard (the Marketplace refuses severity 10): `phpcs --standard=Magento2 --extensions=php,phtml,graphqls,html --ignore=dev .`
 - Unit tests, in a shop: `vendor/bin/phpunit -c dev/tests/unit/phpunit.xml.dist vendor/turmite/magento2-payment/Test/Unit`
 - End to end: `dev/shop.sh up 4.2.0` starts a Mage-OS shop in Docker, then `node dev/e2e.mjs` places and pays orders against a
   Turmite server in demo mode. Run it for one Mage-OS version of each Magento line: 1.0.6 (2.4.7), 2.3.0 (2.4.8), 4.2.0 (2.4.9).

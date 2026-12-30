@@ -26,7 +26,7 @@ jobs:
           coverage: none
       - run: composer validate --no-check-publish module/composer.json
       - run: composer create-project --no-interaction --no-progress magento/magento-coding-standard standard
-      - run: standard/vendor/bin/phpcs --standard=Magento2 --extensions=php,phtml,graphqls --ignore=*/dev/* module
+      - run: standard/vendor/bin/phpcs --standard=Magento2 --extensions=php,phtml,graphqls,html --ignore=*/dev/* module
 
   shop:
     runs-on: ubuntu-24.04
