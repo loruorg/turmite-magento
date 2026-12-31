@@ -29,7 +29,7 @@
     "turmite/sdk": "^1.0"
   },
   "suggest": {
-    "magento/module-inventory-sales": "Reserves the stock again when a payment arrives after the order was cancelled"
+    "magento/module-inventory-sales": "Reserves the stock again when a payment arrives after the order was canceled"
   },
   "autoload": {
     "files": ["registration.php"],

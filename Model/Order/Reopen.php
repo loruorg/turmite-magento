@@ -9,7 +9,7 @@ namespace Turmite\CryptoPayment\Model\Order;
 use Magento\Sales\Model\Order;
 
 /**
- * Opens a cancelled order again, because a payment can arrive after the payment window.
+ * Opens a canceled order again, because a payment can arrive after the payment window.
  */
 class Reopen
 {

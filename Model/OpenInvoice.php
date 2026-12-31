@@ -31,7 +31,7 @@ class OpenInvoice
     }
 
     /**
-     * True for an order that has no payment yet and is not cancelled.
+     * True for an order that has no payment yet and is not canceled.
      *
      * @param Order $order
      * @return bool

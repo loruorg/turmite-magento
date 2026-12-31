@@ -5,7 +5,7 @@ Magento 2 module `Turmite_CryptoPayment`: a hosted-redirect payment method for a
 
 - `Gateway/CreateInvoiceCommand.php` creates the invoice while Magento places the order.
 - `Controller/Ipn/Index.php` receives the IPN, `Model/OrderUpdater.php` applies it under a row lock.
-- `Model/Order/Reopen.php` opens a cancelled order for a late payment.
+- `Model/Order/Reopen.php` opens a canceled order for a late payment.
 - An order has one invoice: Magento places a new order for each attempt.
 - `version` in `composer.json` is there because the Adobe Commerce Marketplace needs it. It must be equal to the tag.
 
