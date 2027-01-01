@@ -4,7 +4,7 @@ Crypto payments for Magento Open Source, Adobe Commerce and Mage-OS through your
 Turmite is a free, self-hosted payment gateway for Bitcoin, Monero, Ethereum, USDT, USDC and other coins. The customer pays
 on the invoice page of your server, and a signed message updates the order. This module holds no keys and no funds.
 
-Docs: [Magento module](https://turmite.com/docs/magento/). The server: [loruorg/turmite](https://github.com/loruorg/turmite).
+Docs: [Magento module](https://turmite.com/docs/magento/). The server: [turmitehq/turmite](https://github.com/turmitehq/turmite).
 
 ## Requirements
 

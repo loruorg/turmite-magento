@@ -1,7 +1,7 @@
 # turmite/magento2-payment
 
 Magento 2 module `Turmite_CryptoPayment`: a hosted-redirect payment method for a Turmite server
-(https://github.com/loruorg/turmite). It uses the Composer package `turmite/sdk` for the API and the webhook signature.
+(https://github.com/turmitehq/turmite). It uses the Composer package `turmite/sdk` for the API and the webhook signature.
 
 - `Gateway/CreateInvoiceCommand.php` creates the invoice while Magento places the order.
 - `Controller/Ipn/Index.php` receives the IPN, `Model/OrderUpdater.php` applies it under a row lock.
